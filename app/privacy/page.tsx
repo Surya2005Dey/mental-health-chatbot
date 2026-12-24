@@ -28,6 +28,7 @@ const SECTIONS: { title: string; lines: string[] }[] = [
     title: "Companies that help run this",
     lines: [
       "Supabase stores your account and what you write, on servers in Mumbai.",
+      "Vercel hosts this website. Pages that show your mood logs and journal are put together on its servers, so what is on them passes through Vercel.",
       "Vercel Analytics counts page visits. It does not receive what you write.",
       ...(SHOW_AI_HELPER ? ["Google writes the AI helper's replies, so your messages to it are sent to Google."] : []),
     ],
@@ -79,7 +80,7 @@ export default function PrivacyPage() {
             </p>
           )}
         </section>
-        <p className="text-xs text-muted-foreground">Last updated 24 December 2026.</p>
+        <p className="text-xs text-muted-foreground">Last updated 25 December 2026.</p>
       </div>
     </main>
   )

@@ -8,8 +8,12 @@ Written 24 December 2026, from four research and design agents plus spot checks.
 > - Add at least one listener (see the end of `scripts/003-human-chat.sql`), or nobody can answer.
 > - In Supabase, under Authentication, set the Site URL and redirect URLs, keep "Confirm email" on, and set up your own email sender (SMTP).
 > - Fill in `CONTACT_EMAIL` in `utils/constants.ts`.
-> - Update Next.js to 16.5.2 or later (December 2026 security release).
+> - Keep packages patched: run `pnpm audit --prod` now and then. Next.js is on 16.5.3; the findings left on 25 December 2026 are in libraries only the switched-off AI helper uses, so fix them before turning it on.
 > - Have a mental health professional review the crisis phrases, and call each helpline to check it.
+> - Limit how many journal, mood and alert rows one account can create, so a script cannot fill the database.
+> - Add CAPTCHA to sign-up, sign-in and password reset. It needs code as well as the Supabase setting; turning on only the setting breaks sign-in.
+>
+> **To deploy on Vercel:** add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to the project before the first build, or every page fails.
 
 ## 1. The short version
 

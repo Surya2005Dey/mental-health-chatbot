@@ -6,7 +6,6 @@ import { buildReply, type ChatTurn } from "@/lib/ai/respond"
 import { createClient as createServerSupabaseClient } from "@/lib/supabase/server"
 import { SHOW_AI_HELPER } from "@/utils/constants"
 
-export const runtime = "edge"
 export const maxDuration = 30
 
 const MAX_MESSAGE_CHARS = 2000

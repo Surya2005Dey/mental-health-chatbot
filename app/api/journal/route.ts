@@ -4,6 +4,9 @@ import { NextResponse } from "next/server"
 import { MOOD_CONFIG } from "@/utils/constants"
 import type { MoodLabel } from "@/utils/constants"
 
+// Database error text is not sent to the browser: it can describe tables and rules.
+const failed = () => NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 })
+
 export async function GET() {
   const supabase = await createServerSupabaseClient()
   const {
@@ -21,7 +24,7 @@ export async function GET() {
     .order("created_at", { ascending: false })
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return failed()
   }
 
   return NextResponse.json({ data })
@@ -37,8 +40,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
 
-  const body = await request.json()
-  const { title, content, mood_label, tags = [] } = body
+  const body = await request.json().catch(() => null)
+  const { title, content, mood_label, tags = [] } = body ?? {}
 
   if (!title || !content) {
     return NextResponse.json({ error: "Title and content are required" }, { status: 400 })
@@ -58,7 +61,7 @@ export async function POST(request: Request) {
     .single()
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return failed()
   }
 
   return NextResponse.json({ data })
@@ -84,7 +87,7 @@ export async function DELETE(request: Request) {
   const { error } = await supabase.from("journal_entries").delete().eq("id", id).eq("user_id", user.id)
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return failed()
   }
 
   return NextResponse.json({ success: true })
