@@ -44,9 +44,16 @@ export function RegisterForm() {
     }
 
     try {
-      const { error } = await signUp(email, password, displayName, new Date().toISOString())
+      const { data, error } = await signUp(email, password, displayName, new Date().toISOString())
       if (error) throw error
-      router.push("/register/success")
+      // With "Confirm email" turned off in Supabase there is a session straight away and no
+      // email to wait for. With it on, the person has to open the emailed link first.
+      if (data.session) {
+        router.push("/dashboard")
+        router.refresh()
+      } else {
+        router.push("/register/success")
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "An error occurred")
     } finally {
